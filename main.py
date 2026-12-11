@@ -14,6 +14,10 @@ LINE = (
     "and answer only the 1 claim you can prove."
 )
 
+# The gate allows 1 to 140 characters; fail loudly here, never in grading.
+MAX_CHARS = 140
+assert 1 <= len(LINE) <= MAX_CHARS, "entry line outside the 1-140 char gate"
+
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
